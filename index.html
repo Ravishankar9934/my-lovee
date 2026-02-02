@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Valentine for Ankita ❤️</title>
+<style>
+  :root{
+    --bg: #0f0b1f;
+    --card: #1a1530;
+    --accent: #ff4d79;
+    --accent-2: #ff9ec2;
+    --text: #f7f4ff;
+    --muted: #c9c4d9;
+    --btn-yes: #22c55e;
+    --btn-yes-text: #08210f;
+    --btn-no: #ef4444;
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+    --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: radial-gradient(1200px 600px at 20% -10%, #2a1a40 0%, rgba(42,26,64,0) 60%),
+                radial-gradient(1000px 700px at 110% 120%, #361c52 0%, rgba(54,28,82,0) 60%),
+                var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+  }
+
+  .wrap {
+    min-height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+
+  .card {
+    width: min(720px, 92vw);
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)) , var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 36px 28px 28px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glow {
+    position: absolute;
+    inset: -40%;
+    background: radial-gradient(closest-side, rgba(255, 77, 121, .25), transparent 70%),
+                radial-gradient(closest-side, rgba(255, 158, 194, .18), transparent 65%),
+                radial-gradient(closest-side, rgba(255, 77, 121, .12), transparent 70%);
+    filter: blur(30px);
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+
+  h1 {
+    margin: 0 0 14px 0;
+    font-size: clamp(28px, 5vw, 40px);
+    line-height: 1.1;
+    text-align: center;
+    letter-spacing: 0.2px;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .question {
+    margin: 20px auto 24px;
+    text-align: center;
+    font-weight: 700;
+    font-size: clamp(24px, 4.5vw, 34px);
+  }
+
+  .cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  button, .no-pill {
+    border: 0;
+    border-radius: 999px;
+    padding: 14px 22px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+    user-select: none;
+    will-change: transform;
+  }
+
+  .btn-yes {
+    background: linear-gradient(180deg, #42e980, var(--btn-yes));
+    color: var(--btn-yes-text);
+    box-shadow: 0 8px 18px rgba(34,197,94,.35);
+  }
+  .btn-yes:hover { transform: translateY(-2px) scale(1.02); }
+  .btn-yes:active { transform: translateY(0) scale(.99); }
+
+  /* The “No” thing can be either a button lookalike or a pill text */
+  .no-pill {
+    background: linear-gradient(180deg, #ff7b7b, var(--btn-no));
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(239,68,68,.35);
+    position: relative; /* needed for transforms */
+    touch-action: none; /* helps mobile dodge */
+  }
+
+  .note {
+    margin-top: 14px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* Floating hearts background (subtle) */
+  .hearts {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .heart {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    transform: rotate(45deg);
+    background: var(--accent);
+    opacity: .18;
+    animation: floatUp 7s linear infinite;
+  }
+  .heart::before, .heart::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  .heart::before { top: -7px; left: 0; }
+  .heart::after { left: -7px; top: 0; }
+
+  @keyframes floatUp {
+    from { transform: translateY(40px) rotate(45deg); }
+    to   { transform: translateY(-120vh) rotate(45deg); }
+  }
+
+  /* Celebration overlay */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(800px 500px at 50% -10%, rgba(255,158,194,.2), rgba(255,77,121,.12) 60%, rgba(0,0,0,.3) 100%), rgba(0,0,0,.7);
+    display: grid;
+    place-items: center;
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .35s ease, visibility .35s ease;
+  }
+  .overlay.show { opacity: 1; visibility: visible; }
+
+  .celebration {
+    text-align: center;
+    padding: 22px;
+  }
+  .celebration h2 {
+    font-size: clamp(28px, 5vw, 44px);
+    margin: 6px 0 14px;
+  }
+  .celebration p {
+    margin: 0 0 12px;
+    color: var(--muted);
+  }
+  .celebration img {
+    width: min(420px, 80vw);
+    max-height: 60vh;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+  .celebration .close {
+    margin-top: 16px;
+    background: linear-gradient(180deg, #ffd1e3, #ff9ec2);
+    color: #3b0a1e;
+    box-shadow: 0 8px 18px rgba(255,158,194,.35);
+  }
+
+  /* Accessibility focus */
+  .btn-yes:focus-visible, .no-pill:focus-visible, .close:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+
+  /* Mobile support: keep the “no” dodge playful but not impossible on small screens */
+  @media (max-width: 480px) {
+    .cta-row { gap: 12px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="region" aria-label="Valentine card">
+      <div class="glow" aria-hidden="true"></div>
+
+      <!-- ambient hearts -->
+      <div class="hearts" aria-hidden="true"></div>
+
+      <h1>Hi Ankita ❤️</h1>
+      <div class="subtitle">I made something special just for you.</div>
+
+      <div class="question" aria-live="polite">Ankita, will you be my Valentine?</div>
+
+      <div class="cta-row" aria-label="Answer options">
+        <button class="btn-yes" id="btnYes" aria-label="Say Yes">Yes! 💚</button>
+        <!-- You can switch this to <button> if you prefer semantic button; behavior is same -->
+        <div class="no-pill" id="btnNo" role="button" tabindex="0" aria-label="Say No">No 😜</div>
+      </div>
+
+      <div class="note">Psst… try clicking “No” 😉</div>
+    </div>
+  </div>
+
+  <!-- Celebration overlay -->
+  <div class="overlay" id="overlay" aria-modal="true" role="dialog" aria-label="Celebration">
+    <div class="celebration">
+      <img id="celeGif" alt="Celebration GIF" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWYwN2xkY3ZyZThxbGg5eG1obHY1NGJrOGw0MGY0N2VzZzBkbG8zbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/YTbZzCkRQCEJa/giphy.gif" />
+      <h2>Yay! You said YES! 🎉</h2>
+      <p>You made my day. Let’s celebrate together! 💞</p>
+      <button class="close" id="btnClose">Aww 🥰</button>
+    </div>
+  </div>
+
+<script>
+  // ===== Floating ambient hearts =====
+  (function makeHearts(){
+    const container = document.querySelector('.hearts');
+    const count = 18;
+    for (let i=0;i<count;i++){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      resetHeart(h, true);
+      container.appendChild(h);
+      h.addEventListener('animationiteration', () => resetHeart(h, false));
+    }
+    function resetHeart(el, initial){
+      const startX = Math.random() * 100; // vw%
+      const delay = Math.random() * 7;
+      const dur = 5 + Math.random() * 6;
+      const scale = 0.6 + Math.random() * 1.2;
+      el.style.left = startX + 'vw';
+      el.style.bottom = (initial ? -20 - (Math.random()*30) : -10) + 'px';
+      el.style.opacity = (0.08 + Math.random() * 0.22).toFixed(2);
+      el.style.filter = `hue-rotate(${Math.random()*20-10}deg)`;
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay = delay + 's';
+      el.style.transform = `scale(${scale}) rotate(45deg)`;
+    }
+  })();
+
+  // ===== No button dodge logic =====
+  const noBtn = document.getElementById('btnNo');
+  const yesBtn = document.getElementById('btnYes');
+  const card = document.querySelector('.card');
+
+  // Keep “No” within card bounds when it runs away
+  function moveNoButtonAway(pointerX, pointerY){
+    const cardRect = card.getBoundingClientRect();
+    const noRect = noBtn.getBoundingClientRect();
+
+    // vector from noBtn center to pointer
+    const cx = noRect.left + noRect.width/2;
+    const cy = noRect.top + noRect.height/2;
+    const vx = cx - pointerX;
+    const vy = cy - pointerY;
+    const mag = Math.hypot(vx, vy) || 1;
+
+    // Push distance scales with closeness
+    const basePush = 140; // px
+    const proximity = Math.max(1, 220 / Math.max(60, Math.hypot(pointerX-cx, pointerY-cy)));
+    const push = basePush * proximity;
+
+    // target new center
+    let nx = cx + (vx / mag) * push + (Math.random()*60 - 30);
+    let ny = cy + (vy / mag) * push + (Math.random()*40 - 20);
+
+    // clamp within card
+    const pad = 12;
+    const minX = cardRect.left + pad + noRect.width/2;
+    const maxX = cardRect.right - pad - noRect.width/2;
+    const minY = cardRect.top + pad + noRect.height/2;
+    const maxY = cardRect.bottom - pad - noRect.height/2;
+
+    nx = Math.min(maxX, Math.max(minX, nx));
+    ny = Math.min(maxY, Math.max(minY, ny));
+
+    // apply as translate within its own flow
+    const tx = nx - (noRect.left + noRect.width/2);
+    const ty = ny - (noRect.top + noRect.height/2);
+
+    noBtn.style.transform = `translate(${tx}px, ${ty}px) rotate(${(Math.random()*6-3).toFixed(2)}deg)`;
+  }
+
+  // Desktop: dodge when the cursor gets near, and on hover
+  card.addEventListener('pointermove', (e) => {
+    const noRect = noBtn.getBoundingClientRect();
+    const d = distanceToRect(e.clientX, e.clientY, noRect);
+    if (d < 90) moveNoButtonAway(e.clientX, e.clientY);
+  });
+  noBtn.addEventListener('pointerover', (e) => {
+    moveNoButtonAway(e.clientX, e.clientY);
+  });
+
+  // Mobile: if user taps “No”, it jumps away and cheekily nudges toward “Yes”
+  noBtn.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    moveNoButtonAway(e.clientX, e.clientY);
+    playfulNudgeYes();
+  }, {passive:false});
+
+  function playfulNudgeYes(){
+    yesBtn.animate(
+      [{ transform: 'translateY(0)' }, { transform: 'translateY(-4px) scale(1.02)' }, { transform: 'translateY(0)' }],
+      { duration: 400, easing: 'ease' }
+    );
+  }
+
+  function distanceToRect(x, y, rect){
+    const dx = Math.max(rect.left - x, 0, x - rect.right);
+    const dy = Math.max(rect.top - y, 0, y - rect.bottom);
+    return Math.hypot(dx, dy);
+  }
+
+  // ===== Yes -> show celebration overlay =====
+  const overlay = document.getElementById('overlay');
+  const btnClose = document.getElementById('btnClose');
+  const celebrGif = document.getElementById('celeGif');
+
+  // Preload GIF to avoid blank flash
+  const preload = new Image();
+  preload.src = celebrGif.src;
+
+  yesBtn.addEventListener('click', () => {
+    overlay.classList.add('show');
+    // spawn a burst of hearts at center
+    burstHearts(16);
+  });
+
+  btnClose.addEventListener('click', () => {
+    overlay.classList.remove('show');
+  });
+
+  // ESC to close
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') overlay.classList.remove('show');
+  });
+
+  // Burst hearts for celebration overlay
+  function burstHearts(n=12){
+    const cont = document.querySelector('.hearts');
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+    for(let i=0;i<n;i++){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.style.opacity = .95;
+      h.style.background = 'var(--accent-2)';
+      h.style.filter = `drop-shadow(0 6px 14px rgba(255,158,194,.4))`;
+      h.style.width = '18px';
+      h.style.height = '18px';
+      h.style.left = centerX + 'px';
+      h.style.top = centerY + 'px';
+      h.style.animation = 'none';
+      cont.appendChild(h);
+
+      const angle = Math.random()*Math.PI*2;
+      const dist = 40 + Math.random()*140;
+      const tx = Math.cos(angle)*dist;
+      const ty = Math.sin(angle)*dist;
+
+      h.animate(
+        [
+          { transform: 'translate(0,0) rotate(45deg) scale(1)' , opacity: 1},
+          { transform: `translate(${tx}px, ${ty}px) rotate(45deg) scale(${1.2 + Math.random()*0.8})`, opacity: 0 }
+        ],
+        { duration: 900 + Math.random()*400, easing: 'cubic-bezier(.2,.8,.2,1)' }
+      ).onfinish = () => h.remove();
+    }
+  }
+
+  // Bonus: if user tries to press Enter on “No” via keyboard, we… convert it to “Yes” 😉
+  noBtn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      yesBtn.focus();
+      yesBtn.click();
+    }
+  });
+</script>
+</body>
+</html>
